@@ -167,9 +167,16 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
   .sed .rep .mini.scroll .mrow { flex: 0 0 auto; padding: 3px 0; }
   .sed .rep .mini.scroll .cap { position: sticky; top: 0; background: #fff; }
   #home .zoomer { display: none; }
-  .sed .home-grid.tight .mini:not(.scroll) .mrow:nth-child(n+6) { display: none; }
-  .sed .home-grid.tighter .mini:not(.scroll) .mrow:nth-child(n+5) { display: none; }
+  /* short window: tighten the tiles rather than drop rows, so all five always show; as a last resort a list scrolls inside its tile */
+  .sed .home-grid.tight .rep .hl { margin: 0 0 2px; }
   .sed .home-grid.tight .rep .hl .big { font-size: 22px; }
+  .sed .home-grid.tight .rep .hl .lbl { font-size: 10.5px; }
+  .sed .home-grid.tight .rep .mini .cap { margin: 3px 0 1px; }
+  .sed .home-grid.tight .rep .mrow { padding: 1px 0; font-size: 10.5px; }
+  .sed .home-grid.tight .rep .mrow .mb { height: 9px; }
+  .sed .home-grid.tighter .rep > h2 { padding-top: 5px; padding-bottom: 4px; margin-bottom: 5px; }
+  .sed .home-grid.tighter .rep .mrow { padding: 0; font-size: 10px; }
+  .sed .home-grid.tighter .rep .mini { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   .sed .rep .mini .cap { font-size: 10px; color: var(--color-fg-muted); text-transform: uppercase; letter-spacing: .4px; margin: 6px 0 3px; }
   .sed .rep .mrow { display: grid; grid-template-columns: minmax(0, 1fr) 2fr auto; gap: 8px; align-items: center; font-size: 11px; padding: 3px 0; }
   .sed .rep .mrow .mn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
