@@ -821,12 +821,10 @@ function homeCards(d) {
   const hlMov = (m, lbl) => m ? `<div class="hl"><span class="sm up">&#9650; ${esc(m.up[m.key])} ${fmtS(m.up[F.chg()])}</span><span class="sm down">&#9660; ${esc(m.dn[m.key])} ${fmtS(m.dn[F.chg()])}</span><span class="lbl">${esc(lbl)}</span></div>` : '<div class="hl"><span class="big">—</span></div>';
   const win = d.W ? `${mdy(d.W.ytd_start)} – ${mdy(d.W.ytd_end)}` : '', mwin = d.W ? `${mdy(d.W.mtd_start)} – ${mdy(d.W.mtd_end)}` : '';
   const dr = d.daily ? sel(d.daily).filter((r) => r[F.ty()] != null && r[F.ty()] !== 0) : [], last3 = dr.slice(-5).map((r) => ({ ...r, dlabel: mdy(r.date_ty) }));
-  const td = dr.length ? dr[dr.length - 1] : null;
-  const hlDay = td ? (() => { const c = td[F.ty()] - td[F.ly()], p = td[F.ly()] ? c / td[F.ly()] : null; return `<div class="hl"><span class="big">${fmt(td[F.ty()])}</span><span class="sm ${c < 0 ? 'down' : 'up'}">${fmtS(c)} (${pct(p)})</span><span class="lbl">Last complete day, ${mdy(td.date_ty)}, vs the same weekday last year</span></div>`; })() : '<div class="hl"><span class="big">—</span></div>';
   const isChain = (r) => r.is_chain;
   const cards = [
     { id: 'ytd-pqd', title: 'YTD by PQD', body: hlTot('YTD', `YTD ${mname()}, ${win}, vs last year`) + mini('Top PQDs, YTD', topRows(d.byPqd && d.byPqd.filter((r) => r.scope === 'YTD'), 'pqd', 5), 'pqd') },
-    { id: 'mtd-day', title: 'MTD by Day', body: hlDay + mini('Latest selling days', last3, 'dlabel') },
+    { id: 'mtd-day', title: 'MTD by Day', body: hlTot('MTD', `MTD ${mname()}, ${mwin}, vs last year`) + mini('Latest selling days', last3, 'dlabel') }, // same headline as the page's MTD summary strip
     { id: 'mtd-pqd', title: 'MTD by PQD', body: hlTot('MTD', `MTD ${mname()}, ${mwin}, vs last year`) + mini('Top PQDs, MTD', topRows(d.byPqd && d.byPqd.filter((r) => r.scope === 'MTD'), 'pqd', 5), 'pqd') },
     { id: 'ytd-supplier', title: 'YTD by Supplier', body: hlMov(movers(d.sup, 'supplier'), 'Biggest YTD gain and decline among the top 20 suppliers') + mini('Top suppliers, YTD', topRows(d.sup, 'supplier', 5), 'supplier') },
     { id: 'ytd-brand', title: 'YTD by Brand Family', body: hlMov(movers(d.bf, 'brand_family'), 'Biggest YTD gain and decline among the top 20 brand families') + mini('Top brand families, YTD', topRows(d.bf, 'brand_family', 5), 'brand_family') },
