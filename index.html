@@ -1045,10 +1045,12 @@ dash.onData(() => {
 
   // windows
   const win = rowsOf('windows'); const W = win && win[0];
+  // header years follow the calendar (Houston), so the line reads the new year from January 1 — the same way the
+  // Power BI report's header is labelled. The date ranges on each card still show exactly which days are counted.
+  const hdrYear = +new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric' }).format(new Date());
+  $$('.yy-ty').forEach((e) => e.textContent = "'" + String(hdrYear).slice(2)); $$('.yy-ly').forEach((e) => e.textContent = "'" + String(hdrYear - 1).slice(2));
   if (W) {
     $$('.asof').forEach((e) => e.textContent = mdy(W.as_of));
-    // header years follow the data's windows, so the line rolls over by itself each January
-    $$('.yy-ty').forEach((e) => e.textContent = "'" + W.ytd_start.slice(2, 4)); $$('.yy-ly').forEach((e) => e.textContent = "'" + W.py_ytd_start.slice(2, 4));
     $$('.ytdwin').forEach((e) => e.textContent = `${mdy(W.ytd_start)} – ${mdy(W.ytd_end)}`); $$('.pywin').forEach((e) => e.textContent = `${mdy(W.py_ytd_start)} – ${mdy(W.py_ytd_end)}`);
     $$('.ytdwin2').forEach((e) => e.textContent = `${mdy(W.ytd_start)} – ${mdy(W.ytd_end)}`); $$('.pywin2').forEach((e) => e.textContent = `${mdy(W.py_ytd_start)} – ${mdy(W.py_ytd_end)}`);
     $$('.mtdwin2').forEach((e) => e.textContent = `${mdy(W.mtd_start)} – ${mdy(W.mtd_end)}`); $$('.pymtdwin2').forEach((e) => e.textContent = `${mdy(W.py_mtd_start)} – ${mdy(W.py_mtd_end)}`);
