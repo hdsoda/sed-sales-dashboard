@@ -212,7 +212,7 @@ html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
 <div class="band">
   <div>
     <h1 id="title">SED Sales Reporting — Home</h1>
-    <div class="sub">'26 vs same period. '25 ~ <b>Source:</b> Snowflake (SED_DB)</div>
+    <div class="sub"><span class="yy-ty">'26</span> vs same period. <span class="yy-ly">'25</span> ~ <b>Source:</b> Snowflake (SED_DB)</div>
   </div>
   <div class="public-note">Loading…</div>
   <div class="controls">
@@ -1047,6 +1047,8 @@ dash.onData(() => {
   const win = rowsOf('windows'); const W = win && win[0];
   if (W) {
     $$('.asof').forEach((e) => e.textContent = mdy(W.as_of));
+    // header years follow the data's windows, so the line rolls over by itself each January
+    $$('.yy-ty').forEach((e) => e.textContent = "'" + W.ytd_start.slice(2, 4)); $$('.yy-ly').forEach((e) => e.textContent = "'" + W.py_ytd_start.slice(2, 4));
     $$('.ytdwin').forEach((e) => e.textContent = `${mdy(W.ytd_start)} – ${mdy(W.ytd_end)}`); $$('.pywin').forEach((e) => e.textContent = `${mdy(W.py_ytd_start)} – ${mdy(W.py_ytd_end)}`);
     $$('.ytdwin2').forEach((e) => e.textContent = `${mdy(W.ytd_start)} – ${mdy(W.ytd_end)}`); $$('.pywin2').forEach((e) => e.textContent = `${mdy(W.py_ytd_start)} – ${mdy(W.py_ytd_end)}`);
     $$('.mtdwin2').forEach((e) => e.textContent = `${mdy(W.mtd_start)} – ${mdy(W.mtd_end)}`); $$('.pymtdwin2').forEach((e) => e.textContent = `${mdy(W.py_mtd_start)} – ${mdy(W.py_mtd_end)}`);
