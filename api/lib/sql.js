@@ -5,6 +5,18 @@
 const DB = () => `${process.env.SNOWFLAKE_DATABASE || 'SED_DB'}.${process.env.SNOWFLAKE_SCHEMA || 'PUBLIC'}`;
 const { HOLIDAYS } = require('./calendar');
 
+/** Which yearly sales views a build needs, given today ('YYYY-MM-DD', Houston).
+ *  The windows hang off the last complete day, which can sit in the PREVIOUS year for the first days of
+ *  January (on 1/1–1/4/2027 it is 12/31/2026), and "last year" is then the year before that. So start one
+ *  year before the year of (today − 14 days): three views in the first two weeks of January, two otherwise.
+ *  Without this, last-year figures read zero until the first selling day of the new year has invoices. */
+function salesYears(today) {
+  const back = new Date(new Date(today + 'T00:00:00Z').getTime() - 14 * 86400000).toISOString().slice(0, 10);
+  const first = +back.slice(0, 4) - 1, last = +today.slice(0, 4);
+  const years = []; for (let y = first; y <= last; y++) years.push(y);
+  return years;
+}
+
 function dashboardSql(years, today) {
   const union = years.map((y) =>
     `      SELECT INVOICE_DATE, ACCOUNT_CODE, ITEM_CODE, INVOICE_QTY, PRODUCT_SALES, PRODUCT_COST, INVOICE_DISCOUNT, INVOICE_VIP_UNIT_ID
@@ -61,4 +73,4 @@ function splitRows(rows) {
   return { daily, dims };
 }
 
-module.exports = { dashboardSql, splitRows };
+module.exports = { dashboardSql, splitRows, salesYears };

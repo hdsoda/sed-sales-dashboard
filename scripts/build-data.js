@@ -2,7 +2,7 @@
 // Needs SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PRIVATE_KEY (+ optional ROLE/WAREHOUSE/DATABASE/SCHEMA) in the environment.
 const fs = require('fs'), path = require('path');
 const { runSql } = require('../api/lib/snowflake');
-const { dashboardSql } = require('../api/lib/sql');
+const { dashboardSql, salesYears } = require('../api/lib/sql');
 const { buildPayload } = require('../api/lib/build');
 
 function todayHouston() {
@@ -12,7 +12,7 @@ function todayHouston() {
 
 (async () => {
   const today = todayHouston();
-  const years = [+today.slice(0, 4) - 1, +today.slice(0, 4)];
+  const years = salesYears(today);
   const t0 = Date.now();
   const { rows } = await runSql(dashboardSql(years, today), { timeout: 900 });
   const payload = buildPayload(rows, today, { query_ms: Date.now() - t0, source: 'scheduled' });

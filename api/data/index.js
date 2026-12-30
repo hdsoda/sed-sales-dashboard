@@ -5,7 +5,7 @@
 // on Snowflake: it submits the statement asynchronously and checks it on each poll. The in-process cache is
 // best effort (a cold start forgets it); the durable daily copy is data.json, written by the refresh workflow.
 const { submit, check } = require('../lib/snowflake');
-const { dashboardSql } = require('../lib/sql');
+const { dashboardSql, salesYears } = require('../lib/sql');
 const { buildPayload } = require('../lib/build');
 
 const CACHE_MS = (Number(process.env.CACHE_SECONDS) || 3600) * 1000;
@@ -29,7 +29,7 @@ module.exports = async function (context, req) {
       state = { payload, builtAt: Date.now(), pending: null };
       return (context.res = json(200, payload, { 'X-Cache': 'miss' }));
     }
-    const years = [+today.slice(0, 4) - 1, +today.slice(0, 4)];
+    const years = salesYears(today);
     const handle = await submit(dashboardSql(years, today));
     state.pending = { handle, startedAt: Date.now(), today };
     return (context.res = json(202, { status: 'pending', elapsed_s: 0, handle }));
