@@ -60,9 +60,9 @@ const r2 = (v) => String(Math.round((Number(v) || 0) * 100) / 100);
 
 /** today: 'YYYY-MM-DD' in Houston. daily: rows {D, WH, PQD, CE, GP}. */
 function windowsFrom(daily, today) {
-  // last complete day = the latest selling day (Mon–Fri, not a holiday) with invoices before today (same rule as the SQL's window end)
-  const dates = daily.map((r) => r.D).filter((d) => d < today && isSellingDay(d));
-  if (!dates.length) throw new Error('No sales on a selling day before today in the views');
+  // last complete day = the latest selling day (Mon–Fri, not a holiday) with invoices up to and including today (same rule as the SQL's window end)
+  const dates = daily.map((r) => r.D).filter((d) => d <= today && isSellingDay(d));
+  if (!dates.length) throw new Error('No sales on a selling day up to today in the views');
   const lcd = dates.reduce((a, b) => (a > b ? a : b));
   const y = +lcd.slice(0, 4), m = +lcd.slice(5, 7);
   const py_end = minus12Months(lcd); const py = +py_end.slice(0, 4), pm = +py_end.slice(5, 7);

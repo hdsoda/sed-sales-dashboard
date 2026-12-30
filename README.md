@@ -14,7 +14,7 @@ Browser ──> Static Web App (index.html)
 
 The numbers reproduce the Power BI model's rules exactly (reconciled to the cent on 11/6/2026):
 CEs = cases × OZ_CASE ÷ 288 with bottle lines (unit id 0/3) excluded; GP = sales − discount − cost;
-in-scope = items with a PQD; windows anchored on the last complete selling day (latest Mon–Fri non-holiday with invoices before today); last year = same calendar days.
+in-scope = items with a PQD; windows anchored on the last complete selling day (latest Mon–Fri non-holiday with invoices up to and including today, as in the Power BI report); last year = same calendar days.
 
 ## One-time setup (about 20 minutes)
 
